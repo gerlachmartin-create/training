@@ -184,8 +184,10 @@
   .sel-name{font-size:14px;font-weight:600;line-height:1.2;}
   .sel-row.off .sel-name{text-decoration:line-through;color:var(--muted);}
   .sel-meta{font-size:11px;color:var(--muted);margin-top:2px;}
-  .sel-start-bar{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(to top,var(--bg) 65%,rgba(244,245,247,0));}
-  .sel-start-btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;box-shadow:var(--shadow);}
+  .sel-start-bar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 10px;background:linear-gradient(to top,var(--bg) 65%,rgba(244,245,247,0));}
+  .sel-back-btn{flex:0 0 auto;padding:15px 18px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font-size:16px;font-weight:700;color:var(--text);cursor:pointer;box-shadow:var(--shadow);}
+  .sel-back-btn:active{transform:scale(0.98);}
+  .sel-start-btn{flex:1;width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;box-shadow:var(--shadow);}
   .sel-start-btn:active{transform:scale(0.99);}
 
   .week-overview{display:none;}
@@ -1079,6 +1081,7 @@ function renderSelection(el,w){
   });
   html+=`
     <div class="sel-start-bar">
+      <button class="sel-back-btn" onclick="goBackToPicker()">‹ Zurück</button>
       <button class="sel-start-btn" style="background:${chosen?color:'#bbb'}" onclick="startSelectedWorkout()">▶ Training starten (${chosen} ${chosen===1?'Übung':'Übungen'})</button>
     </div>`;
   el.innerHTML=html;
