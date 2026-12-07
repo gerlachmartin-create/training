@@ -299,7 +299,7 @@ const PLAN = [
   { key:'pushA', title:'PUSH A', subtitle:'Brust-Fokus', type:'push', emoji:'🔴',
     exercises:[
       {id:'pa1', name:'Brustpresse (Maschine)',           sets:4,reps:'8–12', rest:90, notes:'alle Sätze gleiches Gewicht'},
-      {id:'pa2', name:'Butterfly / Pec Deck (A02)',       sets:3,reps:'10–15',rest:75, notes:'Brust am Endpunkt zusammenkneifen · Stand: 60 kg schafft nur 8 Wdh. → auf ca. 55 kg runter, Ziel 10–15 sauber'},
+      {id:'pa2', name:'Butterfly / Pec Deck (A02)',       sets:3,reps:'10–15',rest:75, resetKg:{kg:55,from:'2026-12-07'}, notes:'Brust am Endpunkt zusammenkneifen · ab Dez. 2026 mit 55 kg neu angesetzt (60 kg = nur 8 Wdh.), Ziel 10–15 sauber'},
       {id:'pa3', name:'Seitheben (Maschine)',             sets:3,reps:'12–15',rest:60, notes:'3–4 Sek. absenken · Stand: 35 kg, 3×12 seit Wochen – erst Wdh. Richtung 15 steigern, dann Gewicht'},
       {id:'pa4', name:'Butterfly Reverse',                sets:3,reps:'12–15',rest:60, notes:'hintere Schulter'},
       {id:'pa5', name:'Trizepsmaschine',                  sets:3,reps:'10–12',rest:60, notes:'Ellbogen fixiert · Stand: 95 kg, 10/12/12 – sobald alle Sätze 12 schaffen → 100 kg'},
@@ -318,11 +318,11 @@ const PLAN = [
     ]},
   { key:'legsA', title:'BEINE A', subtitle:'Schwer · Kreuzheben & Beinpresse', type:'legs', emoji:'🟣',
     exercises:[
-      {id:'la1', name:'Rumänisches Kreuzheben (Langhantel)', sets:3,reps:'10–12',rest:90, notes:'Vorher 1 Aufwärmsatz mit leerer Stange (10 Wdh.). Knie leicht gebeugt, Rücken gerade, Hüfte nach hinten, Stange nah am Bein bis knapp unter die Knie. Gewicht = gesamt inkl. Stange.', startUp:true},
+      {id:'la1', name:'Rumänisches Kreuzheben (Langhantel)', sets:3,reps:'10–12',rest:90, notes:'Vorher 1 Aufwärmsatz mit leerer Stange (10 Wdh.). Knie leicht gebeugt, Rücken gerade, Hüfte nach hinten, Stange nah am Bein bis knapp unter die Knie. Gewicht = pro Seite (ohne Stange). Erst steigern (+2,5 kg/Seite), wenn alle Sätze 10–12 schaffen.', startUp:true},
       {id:'la2', name:'Beinpresse (E01)',                 sets:4,reps:'8–12', rest:90, notes:'nach dem Kreuzheben evtl. etwas weniger als sonst – normal', floorDown:true},
       {id:'la8', name:'Wadenheben an der Beinpresse (E01)', sets:4,reps:'15–20',rest:45, notes:'direkt nach der Beinpresse, gleiches Gerät · Fußballen an den unteren Plattformrand, Knie fast gestreckt, nur aus dem Sprunggelenk drücken · rückenschonend statt Wadenmaschine · mit deutlich weniger Gewicht als bei der Beinpresse starten'},
+      {id:'la4', name:'Rückseite Beine (E05)',            sets:3,reps:'10–15',rest:60, notes:'Ferse Richtung Gesäß · bewusst früh in der Einheit, nicht auslassen (einzige Maschine für die Beinrückseite) – bei Zeitmangel lieber Ab- oder Adduktion weglassen'},
       {id:'la3', name:'Beinstrecker (E04)',               sets:4,reps:'12–15',rest:60, notes:'oben 1 Sek. halten · Stand: 65 kg, 3×12 seit Wochen – erst Wdh. Richtung 15 steigern, dann Gewicht'},
-      {id:'la4', name:'Rückseite Beine (E05)',            sets:3,reps:'10–15',rest:60, notes:'Ferse Richtung Gesäß'},
       {id:'la5', name:'Abduktion (E03)',                  sets:3,reps:'15–20',rest:60, notes:'Stand: 105 kg, immer genau 15 – Wdh. Richtung 20 steigern, dann Gewicht'},
       {id:'la6', name:'Adduktion (E02)',                  sets:3,reps:'15–20',rest:60, notes:'Stand: 100 kg, immer genau 15 – Wdh. Richtung 20 steigern, dann Gewicht'},
           ]},
@@ -330,7 +330,7 @@ const PLAN = [
     exercises:[
       {id:'pb1', name:'Seitheben (Maschine)',             sets:4,reps:'12–15',rest:60, notes:'3–4 Sek. absenken'},
       {id:'pb2', name:'Brustpresse (Maschine)',           sets:3,reps:'10–12',rest:90},
-      {id:'pb3', name:'Butterfly / Pec Deck (A02)',       sets:4,reps:'12–15',rest:60, notes:'Stand: 60 kg schafft nur 8 Wdh. → auf ca. 55 kg runter, Ziel 12–15 sauber'},
+      {id:'pb3', name:'Butterfly / Pec Deck (A02)',       sets:4,reps:'12–15',rest:60, resetKg:{kg:55,from:'2026-12-07'}, notes:'ab Dez. 2026 mit 55 kg neu angesetzt (60 kg = nur 8 Wdh.), Ziel 12–15 sauber'},
       {id:'pb4', name:'Butterfly Reverse',                sets:3,reps:'12–15',rest:60, notes:'hintere Schulter'},
       {id:'pb5', name:'Trizepsmaschine',                  sets:3,reps:'12–15',rest:60},
       {id:'pb6', name:'Kabel Trizeps-Pushdown (Seil)',   sets:4,reps:'15–20',rest:60, notes:'Ellbogen am Körper', floorUp:true},
@@ -355,6 +355,17 @@ const PLAN = [
       {id:'lb5', name:'Adduktion (E02)',                  sets:3,reps:'15–20',rest:60},
       {id:'lb6', name:'Abduktion (E03)',                  sets:3,reps:'15–20',rest:60},
       {id:'lb7', name:'Waden (E07)',                      sets:4,reps:'15–20',rest:45, notes:'vollen Bewegungsradius nutzen'},
+    ]},
+  { key:'arms', title:'ARME', subtitle:'Optional · Bizeps & Trizeps, ca. alle 1–2 Wochen', type:'arms', emoji:'💪', optional:true,
+    exercises:[
+      {id:'ar1', name:'Klimmzüge Untergriff (B04)',       sets:3,reps:'8–12', rest:90, load:'level', notes:'Untergriff = Bizeps-Fokus · Level 1 = Gerät normal · 2 = 4 Sek. absenken · 3 = freie Stange. Am besten nach Beine- oder Ruhetag, nicht am Tag vor Push/Pull.'},
+      {id:'ar2', name:'Bizepsmaschine',                   sets:4,reps:'8–12', rest:60, notes:'schwer · letzter Satz bis Muskelversagen, optional Drop-Satz (ca. 25 % runter, weiter bis Versagen)'},
+      {id:'ar3', name:'Trizepsmaschine',                  sets:4,reps:'8–12', rest:60, notes:'schwer · letzter Satz optional als Drop-Satz'},
+      {id:'ar4', name:'Schrägbank-Curls (KH)',            sets:3,reps:'10–12',rest:60, notes:'Gewicht = pro Hantel · Bank ca. 45°, Arme hängen hinter dem Körper, langsam absenken · Start ca. 8–10 kg', floorUp:true},
+      {id:'ar5', name:'Skullcrusher liegend (KH)',        sets:3,reps:'10–12',rest:60, notes:'Gewicht = pro Hantel · gleiche Bank flach · Hanteln neben den Kopf senken, Oberarme bleiben ruhig · lieber leicht starten (ca. 10 kg), schont die Ellbogen'},
+      {id:'ar6', name:'Hammer-Curls (KH)',                sets:3,reps:'10–12',rest:60, notes:'Gewicht = pro Hantel · Daumen oben · optional Rest-Pause im letzten Satz'},
+      {id:'ar7', name:'Kabel-Bizeps-Curls',              sets:3,reps:'15–20',rest:0,  superset:true, notes:'Supersatz: direkt danach Pushdown, ohne Pause'},
+      {id:'ar8', name:'Kabel Trizeps-Pushdown (Seil)',   sets:3,reps:'15–20',rest:60, superset:true, notes:'nach dem Pushdown 60 Sek. Pause, dann nächste Runde Curls'},
     ]},
   // ── URLAUBSMODUS · 15 Min. taeglich, ohne Geraete (Hotelzimmer, Stuhl/Handtuch) ──
   { key:'urlPush', title:'URLAUB PUSH', subtitle:'15 Min · Brust, Schulter, Trizeps', type:'push', emoji:'🔴', vac:true,
@@ -449,8 +460,8 @@ const WARMUP_MACHINES = [
   {id:'rowing',emoji:'🚣', label:'Rudergerät'},
 ];
 
-const TYPE_COLORS = {push:'#c0392b',pull:'#1e8449',legs:'#7d3c98',mob:'#16a085',rest:'#7f8c8d'};
-const MET = {push:4.5,pull:4.0,legs:5.5,mob:2.5,rest:2.0};
+const TYPE_COLORS = {push:'#c0392b',pull:'#1e8449',legs:'#7d3c98',arms:'#d35400',mob:'#16a085',rest:'#7f8c8d'};
+const MET = {push:4.5,pull:4.0,legs:5.5,arms:3.5,mob:2.5,rest:2.0};
 const SK = 'tp_v4_';
 
 // ─── STATE ───────────────────────────────────────────────────
@@ -553,7 +564,8 @@ function getRecommendation(){
   const todayKey=localStorage.getItem('tp_done_'+today);
   if(todayKey&&inMode(todayKey))
     return {key:todayKey,reason:'Heute bereits gestartet ✓',isActive:true};
-  const log=getWorkoutLog().filter(e=>inMode(e.key));
+  // Arm-Tag (optional) zählt nicht zur Push/Pull/Beine-Rotation
+  const log=getWorkoutLog().filter(e=>inMode(e.key)&&PLAN.find(p=>p.key===e.key)?.type!=='arms');
   const firstKey=vac?'urlPush':'pushA';
   if(!log.length) return {key:firstKey,reason:vac?'Urlaubsstart – los geht es mit Push':'Noch kein Eintrag – starte mit Push A'};
   const last=log[0];
@@ -732,6 +744,9 @@ function getSuggestion(ex){
   if(!last) return null;
   if(load!=='kg') return {last,target:null,up:false};
   const range=parseRepRange(ex.reps);
+  // Einmaliger Neuansatz (resetKg): bis zur ersten Einheit ab dem Stichtag gilt das neue Gewicht,
+  // danach wieder normale doppelte Progression aus der Historie.
+  if(ex.resetKg&&last.date<ex.resetKg.from) return {last,target:ex.resetKg.kg,up:false,reset:true,range};
   const withKg=last.sets.filter(s=>s.kg>0);
   if(!withKg.length) return {last,target:null,up:false};
   let target;
@@ -787,6 +802,25 @@ function saveSetToHistory(dk,ei,si,kg,reps){
     const base='tp_hist_'+d+'_'+dk+'_'+ei+'_'+si;
     if(kg) localStorage.setItem(base+'_kg',kg);
     if(reps) localStorage.setItem(base+'_reps',reps);
+  }catch(e){}
+  invalidateHist();
+}
+// Eingabe speichern; ist der Satz schon abgehakt, auch die Historie korrigieren
+// (vorher blieb dort der Wert vom Abhaken stehen → falsche Vorschläge/Report).
+function saveSetInput(dk,ei,si,f,v){
+  saveSet(dk,ei,si,f,v);
+  if(!isDone(dk,ei,si)) return;
+  try{
+    const k='tp_hist_'+getTodayStr()+'_'+dk+'_'+ei+'_'+si+'_'+f;
+    if(v) localStorage.setItem(k,v); else localStorage.removeItem(k);
+  }catch(e){}
+  invalidateHist();
+}
+// Abhaken zurückgenommen → Satz auch aus der heutigen Historie entfernen
+function removeSetFromHistory(dk,ei,si){
+  try{
+    const base='tp_hist_'+getTodayStr()+'_'+dk+'_'+ei+'_'+si;
+    localStorage.removeItem(base+'_kg');localStorage.removeItem(base+'_reps');
   }catch(e){}
   invalidateHist();
 }
@@ -1001,6 +1035,10 @@ function renderTabs(){
 
 function renderContent(){
   const el=document.getElementById('content');
+  // Pausenuhr vor JEDEM Neuaufbau in Sicherheit bringen – sonst geht sie beim Wechsel
+  // zu Auswahl/Plan-Übersicht verloren und erscheint bis zum Neuladen nicht mehr.
+  const _tbx=document.getElementById('timerBar');
+  if(_tbx){document.body.appendChild(_tbx);_tbx.classList.remove('active');}
   if(viewMode==='overview'){renderOverview(el);return;}
   if(viewMode==='select'&&activeWorkoutKey){
     const sw=PLAN.find(p=>p.key===activeWorkoutKey);
@@ -1097,7 +1135,7 @@ function renderPicker(el){
 function renderOverview(el){
   const today=getTodayStr();
   el.innerHTML=(isVacation()?'':`<div class="plan-info">
-      <b>Plan v4</b> · 5× pro Woche · Reihenfolge <b>Push → Pull → Beine</b>, Push und Pull A/B im Wechsel, Beine immer A. <b>Beine B</b> ist optional (leichte Variante nach Radtagen) und zählt nicht zur Rotation. Beine nicht auslassen – die Empfehlung erinnert dich.<br>
+      <b>Plan v4</b> · 5× pro Woche · Reihenfolge <b>Push → Pull → Beine</b>, Push und Pull A/B im Wechsel, Beine immer A. <b>Beine B</b> und <b>Arme</b> sind optional und zählen nicht zur Rotation. Beine nicht auslassen – die Empfehlung erinnert dich.<br>
       <b>Steigern:</b> alle Sätze mit gleichem Gewicht. Schaffst du in allen Sätzen das obere Ende der Spanne, zeigt die App beim nächsten Mal ⬆️ mit dem neuen Gewicht.<br>
       <b>Graue Werte</b> = Vorschlag. Echte Werte eintragen; beim Abhaken eines leeren Feldes wird der Vorschlag übernommen.
     </div>`)+'<div class="week-overview active" id="wo"></div>';
@@ -1231,7 +1269,7 @@ function renderExercises(w,color){
     const hasNote=getUserNote(w.key,ex.id)!=='';
     const sug=getSuggestion(ex);
     const chip=sug&&sug.target!=null
-      ? (sug.up?`<span class="sug-chip up">⬆️ ${fmtKg(sug.target)} kg</span>`:`<span class="sug-chip">🎯 ${fmtKg(sug.target)} kg</span>`)
+      ? (sug.up?`<span class="sug-chip up">⬆️ ${fmtKg(sug.target)} kg</span>`:sug.reset?`<span class="sug-chip">⬇️ ${fmtKg(sug.target)} kg</span>`:`<span class="sug-chip">🎯 ${fmtKg(sug.target)} kg</span>`)
       : '';
     card.innerHTML=`<div class="ex-header">
       <div class="ex-nr" style="background:${nc}">${idx+1}</div>
@@ -1253,7 +1291,8 @@ function renderExercises(w,color){
       let lastHtml='';
       if(sug){
         lastHtml+=`<div class="last-text">Letztes Mal (${fmtShortDate(sug.last.date)}): ${lastSetsText(ex,sug)}</div>`;
-        if(sug.up) lastHtml+=`<div class="sug-text up">⬆️ Alle Sätze am oberen Ende geschafft – heute ${fmtKg(sug.target)} kg in allen Sätzen.</div>`;
+        if(sug.reset) lastHtml+=`<div class="sug-text">⬇️ Gewicht neu angesetzt – heute ${fmtKg(sug.target)} kg in allen Sätzen, dafür sauber ${ex.reps} Wdh.</div>`;
+        else if(sug.up) lastHtml+=`<div class="sug-text up">⬆️ Alle Sätze am oberen Ende geschafft – heute ${fmtKg(sug.target)} kg in allen Sätzen.</div>`;
         else if(sug.target!=null) lastHtml+=`<div class="sug-text">🎯 Heute ${fmtKg(sug.target)} kg in allen Sätzen · Ziel ${ex.reps} Wdh. Oberes Ende in allen Sätzen → nächstes Mal steigern.</div>`;
       }
       sd.innerHTML=lastHtml+'<div class="sets-header"><span>Satz</span><span>'+loadLabel+'</span><span>Wdh.</span><span>✓</span></div>';
@@ -1265,12 +1304,12 @@ function renderExercises(w,color){
         const loadCell = loadMode==='none'
           ? '<div class="set-noload">·</div>'
           : `<input class="set-input" id="kg_${ex.id}_${s}" type="number" inputmode="${loadMode==='level'?'numeric':'decimal'}" placeholder="${ph.kg||(loadMode==='level'?'Lv':'–')}" value="${loadSet(w.key,ex.id,s,'kg')}" min="0" step="${loadMode==='level'?'1':'0.5'}"
-            oninput="saveSet('${w.key}','${ex.id}',${s},'kg',this.value)">`;
+            oninput="saveSetInput('${w.key}','${ex.id}',${s},'kg',this.value)">`;
         row.innerHTML=`
           <div class="set-nr">${s+1}</div>
           ${loadCell}
           <input class="set-input" id="reps_${ex.id}_${s}" type="number" inputmode="numeric" placeholder="${ph.reps||'–'}" value="${loadSet(w.key,ex.id,s,'reps')}" min="0"
-            oninput="saveSet('${w.key}','${ex.id}',${s},'reps',this.value)">
+            oninput="saveSetInput('${w.key}','${ex.id}',${s},'reps',this.value)">
           <button class="set-done-btn${done?' done':''}" id="doneBtn_${ex.id}_${s}" onclick="toggleSetDone('${w.key}','${ex.id}',${s},${ex.rest||0})">${done?'✓':''}</button>`;
         sd.appendChild(row);
       }
@@ -1319,6 +1358,9 @@ function toggleSetDone(dk,ei,si,restSecs){
     const kg=loadSet(dk,ei,si,'kg');
     const reps=loadSet(dk,ei,si,'reps');
     saveSetToHistory(dk,ei,si,kg,reps);
+  } else {
+    removeSetFromHistory(dk,ei,si);
+    if(timerExId===ei) stopTimer();
   }
   // Trainingstag verlässlich festhalten (bei jedem Abhaken/Zurücknehmen).
   syncSessionRecord(dk);
@@ -1330,7 +1372,8 @@ function toggleSetDone(dk,ei,si,restSecs){
     const kcal=calcKcal(w?.type||'push',dk);
     if(kcal>0){ try{localStorage.setItem('tp_kcal_'+getTodayStr(),kcal);}catch(e){} }
   }
-  if(!was&&restSecs>0) startTimer(restSecs,ei);
+  if(!was&&restSecs>0&&!justFinished) startTimer(restSecs,ei);
+  if(justFinished) stopTimer();
   // Sofortige, gezielte Aktualisierung – kein kompletter Neuaufbau.
   updateSetRowUI(dk,ei,si);
   updateExCardUI(dk,ei);
@@ -1404,9 +1447,11 @@ function updateExCardUI(dk,ei){
 function startTimer(s,exId){
   stopTimer();
   timerRem=s;timerTotal=s;timerExId=exId||null;
-  placeTimerBar();
-  updateTimerDisplay();
+  // Intervall ZUERST starten: placeTimerBar() blendet die Leiste nur ein, wenn ein Timer läuft.
+  // (Vorher umgekehrt → Timer lief unsichtbar und erschien nur nach zufälligem Neuaufbau.)
   timerInterval=setInterval(()=>{timerRem--;updateTimerDisplay();if(timerRem<=0){stopTimer();showToast('⏱ Pause vorbei – nächster Satz!');}},1000);
+  updateTimerDisplay();
+  placeTimerBar();
 }
 function stopTimer(){
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
